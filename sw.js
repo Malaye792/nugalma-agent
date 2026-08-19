@@ -1,11 +1,12 @@
-// ─── SERVICE WORKER — Nugalma Bio PWA ────────────────────────────────────────
-const CACHE_NAME = "nugalma-bio-v1";
+﻿// ─── SERVICE WORKER — Nugalma Bio PWA ────────────────────────────────────────
+const CACHE_NAME = "nugalma-bio-v2";
+const BASE = "/nugalma-agent";
 const ASSETS = [
-  "/",
-  "/index.html",
-  "/manifest.json",
-  "/icon-192.png",
-  "/icon-512.png",
+  BASE + "/",
+  BASE + "/index.html",
+  BASE + "/manifest.json",
+  BASE + "/icon-192.png",
+  BASE + "/icon-512.png",
 ];
 
 // Installation : mise en cache des ressources statiques
@@ -15,7 +16,7 @@ self.addEventListener("install", (event) => {
       console.log("[SW] Mise en cache des ressources");
       return cache.addAll(ASSETS).catch(() => {
         // Ignore les erreurs d'icônes manquantes
-        return cache.addAll(["/"]);
+        return cache.addAll([BASE + "/"]);
       });
     })
   );
@@ -66,7 +67,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => {
           // Hors-ligne : retourner la page principale en cache
-          return caches.match("/") || caches.match("/index.html");
+          return caches.match(BASE + "/") || caches.match(BASE + "/index.html");
         });
     })
   );

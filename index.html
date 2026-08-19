@@ -15,11 +15,11 @@
     <meta name="msapplication-TileColor" content="#14532d" />
 
     <!-- Manifest PWA -->
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="manifest" href="/nugalma-agent/manifest.json" />
 
     <!-- Icônes -->
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/nugalma-agent/icon-192.png" />
+    <link rel="apple-touch-icon" href="/nugalma-agent/apple-touch-icon.png" />
 
     <title>Nugalma Bio — Agent Trésorerie Pro</title>
 
@@ -49,7 +49,7 @@
       /* Désactive le zoom sur double-tap iOS */
       * { touch-action: manipulation; }
     </style>
-    <script type="module" crossorigin src="/assets/index-BtbURqyr.js"></script>
+    <script type="module" crossorigin src="/nugalma-agent/assets/index-BtbURqyr.js"></script>
   </head>
   <body>
     <div id="root"></div>
@@ -58,7 +58,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
+          navigator.serviceWorker.register('/nugalma-agent/sw.js')
             .then(reg => console.log('[PWA] Service Worker enregistré :', reg.scope))
             .catch(err => console.warn('[PWA] Échec Service Worker :', err));
         });
