@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Nugalma Bio — Agent de trésorerie intelligent. Gérez vos finances, importez vos fichiers Excel et obtenez des analyses en temps réel." />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#14532d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Nugalma Bio" />
+    <meta name="application-name" content="Nugalma Bio" />
+    <meta name="msapplication-TileColor" content="#14532d" />
+
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Icônes -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <title>Nugalma Bio — Agent Trésorerie Pro</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background: #f1f5f9;
+        /* Évite le rebond de scroll sur iOS */
+        overscroll-behavior: none;
+      }
+      #root {
+        height: 100dvh;
+        /* Safe area pour iPhone avec encoche/Dynamic Island */
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      /* Désactive le zoom sur double-tap iOS */
+      * { touch-action: manipulation; }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BtbURqyr.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Enregistrement du Service Worker (PWA) -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('[PWA] Service Worker enregistré :', reg.scope))
+            .catch(err => console.warn('[PWA] Échec Service Worker :', err));
+        });
+      }
+    </script>
+  </body>
+</html>
